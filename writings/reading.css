@@ -1,0 +1,120 @@
+/* A small reading room inside the workshop. */
+:root{--paper:#faf7ef;--ink:#142e33;--quiet:#4d5e5b;--rust:#914324;--wire:#c6cabd;--ui:"Segoe UI",system-ui,sans-serif;--page:min(88%,76rem)}
+*{box-sizing:border-box}
+html{background:var(--paper);color:var(--ink);scroll-padding-top:2.25rem}
+body{margin:0;min-height:100svh;display:flex;flex-direction:column;font:1.2rem/1.6 "Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;-webkit-font-smoothing:antialiased}
+main, .rail{width:var(--page);margin-inline:auto}
+main{flex:1}
+h1,h2,p,figure{margin:0}
+h1,h2{font-weight:400;text-wrap:balance;line-height:1.05;letter-spacing:-.043em}
+a{color:inherit;text-underline-offset:.23em;text-decoration-thickness:1px;text-decoration-color:#7b8c84}
+a:focus-visible{outline:3px solid var(--rust);outline-offset:5px;border-radius:1px}
+a:hover{color:var(--rust);text-decoration-color:currentColor}
+::selection{background:#f5d29a;color:var(--ink)}
+.skip{position:fixed;top:-10rem;left:1rem;z-index:10;padding:.5rem 1rem;background:var(--paper)}
+.skip:focus{top:1rem}
+.rail,.actions,.about,.finish,.by,.line{display:flex;align-items:center;gap:1rem;font-family:var(--ui)}
+.rail,.finish,.about{justify-content:space-between}
+.rail{padding-block:1.2rem;font-size:.963rem;border-bottom:1px solid var(--wire)}
+.rail a,.actions a,.finish a,.about a{display:inline-flex;align-items:center;min-height:2.75rem}
+.brand,.back,.story h2 a,.read,footer a{text-decoration:none}
+.brand{gap:.55rem;font-weight:680;font-size:1.32rem;letter-spacing:-.04em}
+.back,footer.rail{color:var(--quiet)}
+.back:hover,footer a:hover{text-decoration:underline}
+footer.rail{margin-top:4rem;border-top:1px solid var(--wire);border-bottom:0;font-size:.91rem}
+.shelf-head{display:flex;align-items:end;justify-content:space-between;gap:2rem;margin:clamp(3rem,7.6vw,7rem) 0 clamp(2.7rem,5.5vw,5rem)}
+.shelf-head h1{font-size:clamp(4rem,9.2vw,8.4rem);letter-spacing:-.062em;line-height:.97}
+.shelf-head p{font-size:clamp(1.16rem,1.9vw,1.58rem);color:var(--quiet);max-width:23em;line-height:1.42;margin-bottom:.25rem;text-wrap:pretty}
+.shelf-head p em{color:var(--ink)}
+.feature{display:grid;grid-template-columns:1.23fr 1fr;gap:clamp(2.5rem,5.3vw,5rem);border-top:1px solid var(--wire);padding:2.5rem 0 1rem;align-items:stretch}
+.landscape{display:block;width:100%;height:auto;object-fit:cover;background:#214753}
+.art{display:block;position:relative;min-height:25rem}
+.art img{position:absolute;inset:0;height:100%;object-position:59% 50%}
+.story{align-self:center;padding:.9rem 0}
+.line{font-weight:600;font-size:.745rem;letter-spacing:.132em;line-height:1.4;text-transform:uppercase;color:var(--rust);gap:.85rem;flex-wrap:wrap}
+.line i{width:.3rem;height:.3rem;transform:rotate(45deg);background:currentColor}
+.story h2{font-size:clamp(2.9rem,4.3vw,4.3rem);margin:1.45rem 0 .85rem}
+h1 em,h2 em{color:var(--rust)}
+.by{font-weight:600;font-size:.93rem;gap:.78rem}
+.role{border-left:1px solid #adb6a9;padding-left:.78rem;color:var(--quiet);font-size:.91rem;font-weight:400;line-height:1.12}
+.quote{margin:1.65rem 0;max-width:24em;font-size:clamp(1.25rem,1.55vw,1.45rem);line-height:1.5}
+.actions,.about,.finish{font-size:.95rem;line-height:1.4;flex-wrap:wrap}
+.actions{gap:1rem 1.7rem}
+.actions a,.about a,.finish a{gap:.65rem}
+.read{background:var(--ink);color:var(--paper);padding:.83rem 1.22rem;font-weight:600}
+.read span,.pdf span{font-size:1.2em}
+.read:hover{background:var(--rust);color:var(--paper)}
+.mast{max-width:68rem;text-align:center;margin:clamp(3rem,6.2vw,5.7rem) auto 2.1rem}
+.mast .line,.about{justify-content:center}
+.mast h1{margin:1.55rem auto .85rem;font-size:clamp(3rem,6.5vw,6.15rem)}
+.about{gap:.5rem 2.1rem}
+.essay figure{width:min(63rem,100%);margin-inline:auto}
+.essay figure img{height:clamp(12rem,24vw,20rem);object-position:50% 36%}
+.prose,.finish{margin-inline:auto;max-width:41.25rem}
+.prose{margin-top:clamp(2.8rem,5vw,4.25rem);font:1.292rem/1.75 Georgia,"Times New Roman",serif}
+.prose p{text-wrap:pretty;margin-top:1.22em}
+.prose p:first-child{margin-top:0;font:1.44em/1.39 "Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;letter-spacing:-.019em}
+.prose h2{margin:1.8em 0 .6em;font-size:1.81em;line-height:1.21;letter-spacing:-.031em}
+.prose h2+p{margin-top:.8em}
+.endmark{color:var(--rust);text-align:center;margin:2rem 0 3rem;font-size:1.35rem}
+.finish{border-top:1px solid var(--wire);padding-top:1.5rem}
+@media(min-width:49.01rem) and (max-width:68rem){
+  .feature{display:block;padding:2rem 0 0}
+  .art{min-height:0}
+  .art img{position:static;height:clamp(16rem,34vw,22rem);object-position:50% 40%}
+  .story{padding:2.25rem 0 0}
+  .story h2{font-size:clamp(2.7rem,6vw,4.3rem);margin:1.3rem 0 .8rem}
+  .quote{max-width:32em}
+  .shelf-head p{max-width:44vw}
+  .shelf-head{margin:3.6rem 0 2.6rem}
+}
+@media(max-width:49rem){
+  :root{--page:min(89%,39rem)}
+  .shelf-head,.feature{display:block}
+  .shelf-head p{max-width:27em;margin-top:1rem}
+  .shelf-head{margin:2.8rem 0 2rem}
+  .feature{padding-top:1.55rem}
+  .art{min-height:0}
+  .art img{position:static;height:clamp(11rem,48vw,17rem)}
+  .story{padding:2rem 0 0}
+  .story h2{max-width:14ch;margin:.96rem 0}
+  footer.rail{margin-top:2.8rem}
+  .prose{font-size:1.19rem;line-height:1.66}
+  .prose p:first-child{font-size:1.31em}
+  .prose h2{font-size:1.66em}
+  .mast{margin:2.7rem 0 1.4rem}
+  .mast h1{font-size:clamp(2.68rem,11vw,4rem);margin-top:1.15rem}
+  .essay figure img{height:clamp(9.5rem,46vw,14rem);object-position:57% 55%}
+  .line{font-size:.72rem;gap:.55rem;letter-spacing:.084em}
+  .rail{padding-block: .9rem}
+  .about{gap:.23rem 1.4rem}
+}
+@media(max-width:26rem){
+  .actions{gap:.52rem 1.25rem}
+  .about{flex-direction:column;margin-top:1.3rem}
+  .back{font-size:.84rem}
+  .brand{font-size:1.14rem;gap:.45rem}
+  .brand img{width:25px;height:25px}
+  .rail{gap:.4rem}
+  .line{font-size:.675rem;gap:.52rem;letter-spacing:.065em}
+  .quote{margin:1.3rem 0}
+  .prose{font-size:1.139rem}
+}
+@media(max-width:21.6rem){
+  .actions{flex-direction:column;align-items:flex-start}
+  .rail{font-size:.81rem}
+  .back{font-size:.77rem}
+}
+@media print{
+  @page{margin:18mm}
+  body,.prose{display:block;background:white;color:black;font-size:11.5pt;line-height:1.45}
+  main{width:100%}
+  .rail,.finish,.pdf,.actions,.skip{display:none!important}
+  .mast{margin:0 auto 1.5rem}
+  .mast h1{font-size:30pt}
+  h1,h2{break-after:avoid-page}
+  p{orphans:3;widows:3}
+  .essay figure img{height:30mm}
+  .prose{margin-top:1.5rem}
+  .prose p:first-child{font-size:1.2em}
+}
